@@ -44,6 +44,7 @@ module.exports = async (req, res) => {
 
     const saveResult = await snack.saveAsync({ ignoreUser: true });
     const state = await snack.getStateAsync();
+    const expUrl = await snack.getUrlAsync();
 
     snack.setOnline(false);
 
@@ -56,6 +57,7 @@ module.exports = async (req, res) => {
       snackUrl,
       embedUrl: `https://snack.expo.dev/embedded/${snackId}?preview=true&platform=ios&theme=dark&hideEditor=true`,
       qrUrl: snackUrl,
+      expUrl,
     });
 
   } catch (error) {
